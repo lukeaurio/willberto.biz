@@ -24,12 +24,18 @@ sites:
     ingress:
       enabled: true
       className: "cloudflare-tunnel"
-      annotations: {}
+      annotations:
+        kubernetes.io/ingress.class: cloudflare-tunnel
       hosts:
         - host: blog.willberto.biz
           paths:
             - path: /
               pathType: Prefix
+              backend:
+                service:
+                  name: blog-willberto-biz
+                  port:
+                    number: 80
       tls: []
     podAnnotations: {}
     podLabels: {}
